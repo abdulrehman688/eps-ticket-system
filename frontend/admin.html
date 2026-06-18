@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — EPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        EPS
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-ticket.html">New Ticket</a>
+        <a href="queues.html">Queues</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="admin.html" class="active">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow">Control Panel</span>
+      <h1 class="mt-sm">Admin Dashboard</h1>
+      <p class="mt-sm">Manage agents, control the queue, resolve tickets, and monitor the EPS algorithm in real time.</p>
+    </div>
+
+    <div class="grid grid-2 mb-lg">
+      <!-- Agent Management -->
+      <div class="glass-card reveal">
+        <h3 class="mb-md">Agents (CPU Cores)</h3>
+        <div id="agents-list">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+
+      <!-- Queue Control -->
+      <div class="glass-card reveal">
+        <h3 class="mb-md">Queue Control</h3>
+        <p style="font-size:0.85rem;">Manually trigger scheduler operations to test EPS behavior live.</p>
+        <div class="control-actions mt-md">
+          <button class="btn btn-accent" id="admin-process-next">▶ Process Next Ticket</button>
+          <button class="btn btn-outline" id="admin-refresh">⟳ Refresh All Data</button>
+        </div>
+        <div class="mt-md" id="last-processed">
+          <div class="empty-state">No action taken yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Algorithm Monitor -->
+    <div class="glass-card mb-lg reveal">
+      <h3 class="mb-md">Algorithm Monitor — EPS Configuration</h3>
+      <p style="font-size:0.85rem;">The scheduling rules in effect: preemptive priority (derived from severity) with aging to prevent starvation.</p>
+      <div class="weights-grid mt-md" id="weights-grid">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+
+    <!-- Resolve Tickets -->
+    <div class="glass-card mb-lg reveal">
+      <div class="flex justify-between items-center mb-md">
+        <h3>Active Tickets — Resolve / Manage</h3>
+        <span class="conn-status" id="conn-status">
+          <span class="dot" style="background:var(--text-muted);"></span> Connecting…
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Issue</th>
+              <th>Severity</th>
+              <th>Tier</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tickets-body">
+            <tr><td colspan="8" class="text-center">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      EPS — Enhanced Priority Scheduling · Admin Dashboard
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

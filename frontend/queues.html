@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Queues — EPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/queues.css">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        EPS
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-ticket.html">New Ticket</a>
+        <a href="queues.html" class="active">Queues</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header flex justify-between items-center">
+      <div>
+        <span class="eyebrow">Live Visualization</span>
+        <h1 class="mt-sm">Priority Queues</h1>
+        <p class="mt-sm">Tickets are sorted by priority score within each tier. Aged tickets are promoted upward — watch for the ↑ aging indicator.</p>
+      </div>
+      <span class="conn-status" id="conn-status">
+        <span class="dot" style="background:var(--text-muted);"></span> Connecting…
+      </span>
+    </div>
+
+    <div class="queues-grid" id="queues-grid">
+      <!-- 4 tier columns rendered dynamically -->
+      <div class="loading-spinner"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      EPS — Enhanced Priority Scheduling · Queue order updates live via WebSocket
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/queues.js"></script>
+</body>
+</html>

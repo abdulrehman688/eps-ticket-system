@@ -1,0 +1,104 @@
+/* ============================================================
+   Admin Dashboard Page Styles
+   ============================================================ */
+
+.agent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--card-border);
+  margin-bottom: 0.6rem;
+}
+
+.agent-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.agent-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #050816;
+  flex-shrink: 0;
+}
+
+.agent-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.agent-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.agent-status-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--font-display);
+}
+
+.status-available { background: rgba(0,255,163,0.12); color: var(--accent); border: 1px solid rgba(0,255,163,0.3); }
+.status-busy { background: rgba(255,184,0,0.12); color: var(--warning); border: 1px solid rgba(255,184,0,0.3); }
+.status-offline { background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--card-border); }
+
+.control-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* Weights grid */
+.weights-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-sm);
+}
+
+@media (max-width: 860px) {
+  .weights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.weight-item {
+  text-align: center;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--card-border);
+}
+
+.weight-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.weight-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* Table action buttons */
+.data-table .btn-sm {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
+}

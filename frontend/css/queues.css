@@ -1,0 +1,185 @@
+/* ============================================================
+   Queue Visualization Page Styles
+   ============================================================ */
+
+.queues-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  padding-bottom: var(--space-xl);
+}
+
+@media (max-width: 1100px) {
+  .queues-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .queues-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.queue-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.queue-column-header {
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  text-align: center;
+}
+
+.queue-column-header.tier-1 { border-color: rgba(255,61,113,0.35); box-shadow: 0 0 20px rgba(255,61,113,0.08); }
+.queue-column-header.tier-2 { border-color: rgba(255,184,0,0.35); box-shadow: 0 0 20px rgba(255,184,0,0.08); }
+.queue-column-header.tier-3 { border-color: rgba(0,229,255,0.35); box-shadow: 0 0 20px rgba(0,229,255,0.08); }
+.queue-column-header.tier-4 { border-color: rgba(0,255,163,0.35); box-shadow: 0 0 20px rgba(0,255,163,0.08); }
+
+.queue-column-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.queue-column-target {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.queue-column-count {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-top: 0.4rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.queue-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 100px;
+}
+
+.queue-ticket-card {
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--card-border);
+  position: relative;
+  transition: transform var(--transition-medium), border-color var(--transition-medium), opacity var(--transition-medium);
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.queue-ticket-card:hover {
+  border-color: rgba(0,229,255,0.4);
+  transform: translateX(4px);
+}
+
+.queue-ticket-card.boosted {
+  border-color: rgba(0,255,163,0.4);
+  box-shadow: 0 0 16px rgba(0,255,163,0.12);
+}
+
+.qt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.qt-position {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qt-score {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.qt-score.boost {
+  color: var(--accent);
+}
+
+.qt-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qt-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.qt-progress {
+  height: 4px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 999px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.qt-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.8s ease;
+}
+
+.qt-aging-tag {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  background: var(--gradient-accent);
+  color: #050816;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  box-shadow: 0 0 10px rgba(0,255,163,0.5);
+}
+
+.queue-empty {
+  text-align: center;
+  padding: var(--space-md);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border: 1px dashed var(--card-border);
+  border-radius: var(--radius-sm);
+}

@@ -1,0 +1,17 @@
+{
+  "agingInterval" : 3,
+  "agingBoost" : 1,
+  "starvationThreshold" : 6,
+  "weightBasePriority" : 0.35,
+  "weightCustomerValue" : 0.20,
+  "weightWaitingFactor" : 0.25,
+  "weightAgingScore" : 0.15,
+  "weightQueueOptimization" : 0.05,
+  "agingThresholdTier4" : 86400000,
+  "agingThresholdTier3" : 14400000,
+  "agingThresholdTier2" : 3600000,
+  "targetTier1" : 900000,
+  "targetTier2" : 3600000,
+  "targetTier3" : 14400000,
+  "targetTier4" : 86400000
+}

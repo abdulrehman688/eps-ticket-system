@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Detail — EPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ticket-detail.css">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        EPS
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-ticket.html">New Ticket</a>
+        <a href="queues.html">Queues</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow">Ticket Detail</span>
+      <h1 class="mt-sm" id="ticket-title">Loading…</h1>
+    </div>
+
+    <div id="ticket-content">
+      <div class="loading-spinner"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      EPS — Enhanced Priority Scheduling
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/ticket-detail.js"></script>
+</body>
+</html>

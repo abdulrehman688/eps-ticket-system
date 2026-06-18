@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — EPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        EPS
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-ticket.html">New Ticket</a>
+        <a href="queues.html">Queues</a>
+        <a href="analytics.html" class="active">Analytics</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow">Performance Insights</span>
+      <h1 class="mt-sm">Analytics</h1>
+      <p class="mt-sm">Visualizing scheduler performance, priority distribution, and the with-aging vs no-aging benchmark.</p>
+    </div>
+
+    <div class="grid grid-2 mb-lg">
+      <div class="glass-card chart-card reveal">
+        <h3 class="mb-md">Turnaround vs Waiting Time (units)</h3>
+        <canvas id="chart-times"></canvas>
+      </div>
+      <div class="glass-card chart-card reveal">
+        <h3 class="mb-md">CPU Utilization</h3>
+        <canvas id="chart-cpu"></canvas>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mb-lg">
+      <div class="glass-card chart-card reveal">
+        <h3 class="mb-md">Priority Distribution by Tier</h3>
+        <canvas id="chart-distribution"></canvas>
+      </div>
+      <div class="glass-card chart-card reveal">
+        <h3 class="mb-md">With Aging vs Without Aging — Full Comparison</h3>
+        <canvas id="chart-comparison"></canvas>
+      </div>
+    </div>
+
+    <div class="glass-card mb-lg reveal">
+      <h3 class="mb-md">Summary Table</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Without Aging</th>
+              <th>With Aging (EPS)</th>
+              <th>Improvement</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body">
+            <tr><td colspan="4" class="text-center">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      EPS — Enhanced Priority Scheduling · Charts rendered with vanilla Canvas (no external chart library required)
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

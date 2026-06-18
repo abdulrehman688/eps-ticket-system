@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Agent Smith",
+    "status": "AVAILABLE",
+    "currentTicketId": 0,
+    "resolvedCount": 12
+  },
+  {
+    "id": 2,
+    "name": "Agent Johnson",
+    "status": "AVAILABLE",
+    "currentTicketId": 0,
+    "resolvedCount": 8
+  },
+  {
+    "id": 3,
+    "name": "Agent Lee",
+    "status": "AVAILABLE",
+    "currentTicketId": 0,
+    "resolvedCount": 15
+  }
+]

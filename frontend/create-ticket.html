@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Process — EPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/create-ticket.css">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        EPS
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-ticket.html" class="active">New Ticket</a>
+        <a href="queues.html">Queues</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <span class="eyebrow">Submit Request</span>
+      <h1 class="mt-sm">Create a Support Ticket</h1>
+      <p class="mt-sm">Your ticket becomes a process in the EPS scheduler — its priority comes from the severity, and aging rescues it if it waits too long.</p>
+    </div>
+
+    <div class="create-layout">
+      <!-- Form -->
+      <form class="glass-card reveal" id="ticket-form">
+        <div class="form-group">
+          <label class="form-label" for="customer">Customer Name</label>
+          <input class="form-input" type="text" id="customer" name="customer" placeholder="e.g. Ali Raza" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="customerValue">Customer Value (1 – 10)</label>
+          <div class="flex items-center gap-md">
+            <input class="form-range" type="range" id="customerValue" name="customerValue" min="1" max="10" value="5">
+            <span class="range-value" id="customerValue-display">5</span>
+          </div>
+          <p class="form-hint">Higher value = VIP customer. Shown for context only — it does not affect EPS scheduling.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="issueType">Issue Type</label>
+          <select class="form-select" id="issueType" name="issueType" required>
+            <option value="" disabled selected>Select issue type</option>
+            <option value="Payment Failure">Payment Failure</option>
+            <option value="Login Issue">Login Issue</option>
+            <option value="Account Security">Account Security</option>
+            <option value="Billing Discrepancy">Billing Discrepancy</option>
+            <option value="Feature Request">Feature Request</option>
+            <option value="Bug Report">Bug Report</option>
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Technical Support">Technical Support</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="description">Description</label>
+          <textarea class="form-textarea" id="description" name="description" placeholder="Describe the issue in detail…" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Severity</label>
+          <div class="severity-grid">
+            <label class="severity-option" data-severity="CRITICAL">
+              <input type="radio" name="severity" value="CRITICAL">
+              <span class="badge badge-critical">Critical</span>
+              <span class="severity-desc">Tier 1 · 15 min target</span>
+            </label>
+            <label class="severity-option" data-severity="HIGH">
+              <input type="radio" name="severity" value="HIGH">
+              <span class="badge badge-high">High</span>
+              <span class="severity-desc">Tier 2 · 1 hr target</span>
+            </label>
+            <label class="severity-option" data-severity="MEDIUM">
+              <input type="radio" name="severity" value="MEDIUM" checked>
+              <span class="badge badge-medium">Medium</span>
+              <span class="severity-desc">Tier 3 · 4 hr target</span>
+            </label>
+            <label class="severity-option" data-severity="LOW">
+              <input type="radio" name="severity" value="LOW">
+              <span class="badge badge-low">Low</span>
+              <span class="severity-desc">Tier 4 · 24 hr target</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Scheduling Parameters</label>
+          <div class="flex items-center gap-md">
+            <div style="flex:1;">
+              <input class="form-input" type="number" id="arrivalTime" name="arrivalTime" min="0" step="1" placeholder="Arrival Time (AT)">
+            </div>
+            <div style="flex:1;">
+              <input class="form-input" type="number" id="burstTime" name="burstTime" min="1" step="1" placeholder="Burst Time (BT)">
+            </div>
+          </div>
+          <p class="form-hint">Discrete time units. Leave blank to auto-assign (AT = end of current batch, BT = 4).</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full mt-md" id="submit-btn">
+          Submit Ticket &amp; Schedule
+        </button>
+      </form>
+
+      <!-- Live Preview -->
+      <div class="preview-panel">
+        <div class="glass-card reveal">
+          <h3 class="mb-md">Process Preview</h3>
+          <p style="font-size:0.85rem;">How this ticket will enter the EPS scheduler. Priority is derived from severity (lower number = higher priority); aging can improve it later.</p>
+
+          <div class="score-display mt-md">
+            <div class="score-ring">
+              <svg viewBox="0 0 100 100">
+                <circle class="score-ring-bg" cx="50" cy="50" r="42"></circle>
+                <circle class="score-ring-fill" id="score-ring-fill" cx="50" cy="50" r="42"></circle>
+              </svg>
+              <div class="score-ring-value" id="score-value">3</div>
+            </div>
+          </div>
+          <p style="text-align:center; font-size:0.8rem; margin-top:-0.5rem;">Priority (1 = highest)</p>
+
+          <div class="score-breakdown mt-md">
+            <div class="breakdown-row">
+              <span>Severity</span>
+              <span id="bd-severity">Medium</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Priority</span>
+              <span id="bd-priority">3</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Arrival Time (AT)</span>
+              <span id="bd-arrival">auto</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Burst Time (BT)</span>
+              <span id="bd-burst">4</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Initial Tier</span>
+              <span id="bd-tier">Tier 3</span>
+            </div>
+          </div>
+
+          <div class="predicted-tier mt-md" id="predicted-tier">
+            Will enter <strong>Tier 3 (Medium)</strong>
+          </div>
+        </div>
+
+        <!-- Success result -->
+        <div class="glass-card reveal mt-md" id="result-card" style="display:none;">
+          <h3 class="mb-md">✅ Ticket Created</h3>
+          <div id="result-content"></div>
+          <a href="queues.html" class="btn btn-outline w-full mt-md">View in Queue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      EPS — Enhanced Priority Scheduling · New processes are scheduled and enqueued instantly
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/create-ticket.js"></script>
+</body>
+</html>

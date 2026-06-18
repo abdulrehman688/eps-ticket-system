@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPS — Enhanced Priority Scheduling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        EPS
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="create-ticket.html">New Ticket</a>
+        <a href="queues.html">Queues</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content reveal visible">
+        <span class="eyebrow">Operating Systems · Scheduling Algorithm</span>
+        <h1 class="mt-sm">
+          <span class="gradient-text">Enhanced</span><br>
+          Priority Scheduling
+        </h1>
+        <p class="hero-sub mt-sm">
+          A CPU scheduling simulator built as a support-ticket engine: classic
+          <strong>preemptive priority scheduling</strong>, enhanced with
+          <strong>aging</strong> so that no low-priority ticket ever starves.
+        </p>
+        <div class="hero-actions mt-md">
+          <a href="dashboard.html" class="btn btn-primary">Launch Dashboard</a>
+          <a href="#algorithm" class="btn btn-outline">Explore the Algorithm</a>
+        </div>
+        <div class="hero-stats mt-lg">
+          <div class="hero-stat">
+            <span class="hero-stat-value gradient-text" id="hero-turnaround">3.1</span>
+            <span class="hero-stat-label">Avg Turnaround</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value gradient-text" id="hero-waiting">1.3</span>
+            <span class="hero-stat-label">Avg Waiting</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value gradient-text" id="hero-cpu">100%</span>
+            <span class="hero-stat-label">CPU Utilization</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value gradient-text" id="hero-switches">8</span>
+            <span class="hero-stat-label">Context Switches</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated visual: live queue preview -->
+      <div class="hero-visual reveal visible">
+        <div class="queue-preview glass-card floating">
+          <div class="queue-preview-header">
+            <span class="dot dot-pulse" style="background:var(--accent); color:var(--accent);"></span>
+            Live EPS Queue
+          </div>
+          <div class="queue-preview-rows" id="hero-queue-rows">
+            <!-- populated dynamically, fallback static rows below -->
+            <div class="queue-row">
+              <span class="badge badge-critical">Tier 1</span>
+              <span class="queue-row-name">Payment Failure — Ali Raza</span>
+              <span class="queue-row-score">P1</span>
+            </div>
+            <div class="queue-row">
+              <span class="badge badge-high">Tier 2</span>
+              <span class="queue-row-name">Login Issue — Sara Khan</span>
+              <span class="queue-row-score">P2</span>
+            </div>
+            <div class="queue-row">
+              <span class="badge badge-medium">Tier 3</span>
+              <span class="queue-row-name">Feature Request — Bilal Ahmed</span>
+              <span class="queue-row-score">P3</span>
+            </div>
+            <div class="queue-row boosted">
+              <span class="badge badge-critical">Tier 1</span>
+              <span class="queue-row-name">Audit Log Export — Abdul Rehman</span>
+              <span class="queue-row-score">P1 <small>↑ aged</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why EPS</span>
+        <h2 class="mt-sm">Built to outperform classic scheduling</h2>
+        <p class="mt-sm" style="max-width:640px;">
+          Every design decision in EPS targets one of the four classic weaknesses
+          of static priority schedulers: long turnaround, excessive waiting,
+          context-switch overhead, and starvation of low-priority work.
+        </p>
+      </div>
+
+      <div class="grid grid-4 mt-lg">
+        <div class="feature-card glass-card reveal">
+          <div class="feature-icon" style="background:rgba(0,229,255,0.12); color:var(--primary);">⚡</div>
+          <h3>Preemptive Scheduling</h3>
+          <p>A higher-priority process that arrives instantly interrupts the one running.</p>
+        </div>
+        <div class="feature-card glass-card reveal">
+          <div class="feature-icon" style="background:rgba(123,97,255,0.12); color:var(--secondary);">🎯</div>
+          <h3>Priority from Severity</h3>
+          <p>Critical = 1, High = 2, Medium = 3, Low = 4. Lower number = higher priority.</p>
+        </div>
+        <div class="feature-card glass-card reveal">
+          <div class="feature-icon" style="background:rgba(0,255,163,0.12); color:var(--accent);">🛡</div>
+          <h3>Aging — Zero Starvation</h3>
+          <p>A waiting process's priority steadily rises until it is guaranteed to run.</p>
+        </div>
+        <div class="feature-card glass-card reveal">
+          <div class="feature-icon" style="background:rgba(255,184,0,0.12); color:var(--warning);">📊</div>
+          <h3>Live Metrics</h3>
+          <p>Waiting time, turnaround, CPU utilization, throughput and context switches.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALGORITHM EXPLANATION -->
+  <section class="section" id="algorithm">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:center; gap: var(--space-xl);">
+        <div class="reveal">
+          <span class="eyebrow">The Algorithm</span>
+          <h2 class="mt-sm">How EPS schedules processes</h2>
+          <p class="mt-sm">
+            At every time unit the CPU runs the arrived process with the best
+            (lowest-number) priority. A more urgent arrival preempts the one
+            running. Aging slowly raises a waiting process's priority so it can
+            never starve.
+          </p>
+          <div class="algo-list mt-md">
+            <div class="algo-item">
+              <span class="algo-weight">1</span>
+              <div>
+                <strong>Pick highest priority</strong>
+                <p>Among arrived processes, the smallest priority number wins the CPU.</p>
+              </div>
+            </div>
+            <div class="algo-item">
+              <span class="algo-weight">2</span>
+              <div>
+                <strong>Preempt on arrival</strong>
+                <p>A higher-priority arrival interrupts the running process; its remaining burst is saved.</p>
+              </div>
+            </div>
+            <div class="algo-item">
+              <span class="algo-weight">3</span>
+              <div>
+                <strong>Age while waiting</strong>
+                <p>Every few time units waiting, a process's effective priority improves by 1.</p>
+              </div>
+            </div>
+            <div class="algo-item">
+              <span class="algo-weight">4</span>
+              <div>
+                <strong>Break ties</strong>
+                <p>Priority → smaller remaining burst → earlier arrival.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal formula-card glass-card">
+          <div class="formula-label">Scheduling Formulas</div>
+          <div class="formula-equation">
+            <div class="formula-term"><span class="primary-text">Waiting Time</span> = ST − AT</div>
+            <div class="formula-op">·</div>
+            <div class="formula-term"><span class="accent-text">Turnaround</span> = WT + BT</div>
+            <div class="formula-op">·</div>
+            <div class="formula-term"><span class="secondary-text">Completion</span> = ST + BT</div>
+          </div>
+          <div class="formula-result mt-md">
+            <span class="gradient-text">Aging: effectivePriority = priority − boost</span>
+            <span class="text-muted" style="font-size:0.85rem; display:block; margin-top:0.5rem; color:var(--text-muted);">
+              ST = first start · AT = arrival · BT = burst · lower priority number = served sooner
+            </span>
+          </div>
+
+          <div class="tier-grid mt-md">
+            <div class="tier-chip">
+              <span class="badge badge-critical">Tier 1</span>
+              <span>Priority 1 · Critical</span>
+            </div>
+            <div class="tier-chip">
+              <span class="badge badge-high">Tier 2</span>
+              <span>Priority 2 · High</span>
+            </div>
+            <div class="tier-chip">
+              <span class="badge badge-medium">Tier 3</span>
+              <span>Priority 3 · Medium</span>
+            </div>
+            <div class="tier-chip">
+              <span class="badge badge-low">Tier 4</span>
+              <span>Priority 4 · Low</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE COMPARISON -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal text-center">
+        <span class="eyebrow">Benchmark</span>
+        <h2 class="mt-sm">With Aging vs Without Aging</h2>
+        <p class="mt-sm" style="max-width:600px; margin:0.5rem auto 0;">
+          The same sample workload, scheduled with plain priority (no aging)
+          versus EPS (priority + aging). Aging lowers waiting/turnaround and
+          removes starvation. <em>(Live numbers on the Analytics page.)</em>
+        </p>
+      </div>
+
+      <div class="grid grid-4 mt-lg">
+        <div class="compare-card glass-card reveal">
+          <h3>Avg Waiting Time</h3>
+          <div class="compare-bars">
+            <div class="compare-bar">
+              <div class="compare-bar-label">No Aging <span>1.75</span></div>
+              <div class="bar-track"><div class="bar-fill bar-mqaps" style="width:100%"></div></div>
+            </div>
+            <div class="compare-bar">
+              <div class="compare-bar-label">EPS <span class="accent-text">1.25</span></div>
+              <div class="bar-track"><div class="bar-fill bar-ehps" style="width:71%"></div></div>
+            </div>
+          </div>
+          <div class="compare-improvement">↓ 28.6% lower</div>
+        </div>
+
+        <div class="compare-card glass-card reveal">
+          <h3>Avg Turnaround</h3>
+          <div class="compare-bars">
+            <div class="compare-bar">
+              <div class="compare-bar-label">No Aging <span>3.63</span></div>
+              <div class="bar-track"><div class="bar-fill bar-mqaps" style="width:100%"></div></div>
+            </div>
+            <div class="compare-bar">
+              <div class="compare-bar-label">EPS <span class="accent-text">3.13</span></div>
+              <div class="bar-track"><div class="bar-fill bar-ehps" style="width:86%"></div></div>
+            </div>
+          </div>
+          <div class="compare-improvement">↓ 13.8% lower</div>
+        </div>
+
+        <div class="compare-card glass-card reveal">
+          <h3>Starvation Count</h3>
+          <div class="compare-bars">
+            <div class="compare-bar">
+              <div class="compare-bar-label">No Aging <span>1</span></div>
+              <div class="bar-track"><div class="bar-fill bar-mqaps" style="width:100%"></div></div>
+            </div>
+            <div class="compare-bar">
+              <div class="compare-bar-label">EPS <span class="accent-text">0</span></div>
+              <div class="bar-track"><div class="bar-fill bar-ehps" style="width:2%"></div></div>
+            </div>
+          </div>
+          <div class="compare-improvement">↓ no starvation</div>
+        </div>
+
+        <div class="compare-card glass-card reveal">
+          <h3>CPU Utilization</h3>
+          <div class="compare-bars">
+            <div class="compare-bar">
+              <div class="compare-bar-label">No Aging <span>100%</span></div>
+              <div class="bar-track"><div class="bar-fill bar-mqaps" style="width:100%"></div></div>
+            </div>
+            <div class="compare-bar">
+              <div class="compare-bar-label">EPS <span class="accent-text">100%</span></div>
+              <div class="bar-track"><div class="bar-fill bar-ehps" style="width:100%"></div></div>
+            </div>
+          </div>
+          <div class="compare-improvement">= fully utilized</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE STATISTICS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Live System</span>
+        <h2 class="mt-sm">Real-time statistics</h2>
+      </div>
+
+      <div class="grid grid-4 mt-lg">
+        <div class="stat-card glass-card reveal">
+          <div class="stat-icon">🎫</div>
+          <div class="stat-value" id="live-total">—</div>
+          <div class="stat-label">Total Tickets</div>
+        </div>
+        <div class="stat-card glass-card reveal">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="live-processed">—</div>
+          <div class="stat-label">Processed</div>
+        </div>
+        <div class="stat-card glass-card reveal">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-value" id="live-waiting">—</div>
+          <div class="stat-label">Waiting in Queue</div>
+        </div>
+        <div class="stat-card glass-card reveal">
+          <div class="stat-icon">🖥</div>
+          <div class="stat-value" id="live-cpu">—</div>
+          <div class="stat-label">CPU Utilization</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-card glass-card reveal text-center">
+        <span class="eyebrow">Get Started</span>
+        <h2 class="mt-sm">Experience EPS scheduling live</h2>
+        <p class="mt-sm" style="max-width:520px; margin:0.5rem auto 0;">
+          Submit a support ticket, watch it get scored in real time, and see
+          exactly how EPS decides what gets served next.
+        </p>
+        <div class="hero-actions mt-md" style="justify-content:center;">
+          <a href="create-ticket.html" class="btn btn-accent">Submit a Ticket</a>
+          <a href="queues.html" class="btn btn-outline">View Live Queues</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      EPS — Enhanced Priority Scheduling · Operating Systems Course Project · Built with Spring Boot, Vanilla JS &amp; WebSocket
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

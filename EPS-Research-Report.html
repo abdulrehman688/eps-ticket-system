@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enhanced Priority Scheduling (EPS) — Research Report</title>
+<style>
+  :root{
+    --accent: #6a4cff;
+    --accent2: #ff4ccb;
+    --ink: #1c1f2b;
+    --muted: #5b6072;
+    --line: #e2e4ec;
+    --bg-soft: #f5f6fb;
+    --good: #1a8a4a;
+  }
+  * { box-sizing: border-box; }
+  body{
+    font-family: 'Segoe UI', Inter, Arial, sans-serif;
+    color: var(--ink);
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 28px 0;
+    line-height: 1.55;
+    background: #fff;
+  }
+  h1{ font-size: 28px; text-align:center; margin-bottom: 4px; }
+  .subtitle{ text-align:center; color: var(--muted); margin-top:0; margin-bottom: 28px; font-size: 14px; }
+  hr.top{ border:none; border-top: 3px solid var(--accent); margin-bottom: 24px; }
+  h2.section{
+    font-size: 18px;
+    border-left: 5px solid var(--accent);
+    padding-left: 10px;
+    margin-top: 38px;
+    margin-bottom: 14px;
+  }
+  h3{ font-size: 15px; margin-top: 22px; margin-bottom: 8px; }
+  .box{
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .box p{ margin: 4px 0; }
+  .label{ font-weight:600; }
+  .highlight{
+    background: #fff8d6;
+    border: 1px solid #f0e3a0;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin: 12px 0;
+  }
+  table{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 18px;
+    font-size: 13.5px;
+  }
+  th, td{
+    border: 1px solid var(--line);
+    padding: 7px 10px;
+    text-align: left;
+  }
+  th{ background: var(--ink); color: #fff; }
+  tr:nth-child(even) td{ background: #fafafe; }
+  .improve{ color: var(--good); font-weight: 600; }
+  .formula{
+    text-align: center;
+    font-family: 'Cambria Math', Georgia, serif;
+    font-size: 17px;
+    margin: 14px 0;
+  }
+  ul{ margin-top: 4px; }
+  .small{ font-size: 12.5px; color: var(--muted); }
+  .footer-bar{
+    margin-top: 50px;
+    padding: 16px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 13px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 6px 6px 0 0;
+  }
+  .footer-bar .small2{ font-size: 11.5px; opacity: 0.9; }
+  @media print {
+    body{ padding: 0 10mm; }
+    .footer-bar{ border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Enhanced Priority Scheduling (EPS)</h1>
+<p class="subtitle">Research Analysis and Algorithm Implementation — Operating Systems Course Project</p>
+<hr class="top">
+
+<!-- ============ RESEARCH PAPERS ============ -->
+<h2 class="section">Research Papers Selected</h2>
+
+<h3>Paper 1: Multi-Queue Adaptive Priority Scheduling (MQAPS)</h3>
+<div class="box">
+  <p><span class="label">Published:</span> December 3, 2024</p>
+  <p><span class="label">Journal:</span> PeerJ Computer Science</p>
+  <p><span class="label">Authors:</span> Iqbal et al.</p>
+  <p><span class="label">DOI:</span> 10.7717/peerj-cs.2531</p>
+  <p><span class="label">Overview:</span> MQAPS implements a dual-queue architecture (Ready Queue + Secondary
+  Queue). Tasks are prioritized using dynamic time-quantum calculations, and an adaptive
+  priority-reduction mechanism is used to prevent starvation.</p>
+  <table>
+    <tr><th>Metric</th><th>Value</th></tr>
+    <tr><td>Turnaround Time (10 processes)</td><td>98.8 ms</td></tr>
+    <tr><td>Average Waiting Time</td><td>83 ms</td></tr>
+    <tr><td>Context Switches</td><td>9</td></tr>
+    <tr><td>CPU Utilization</td><td>84%</td></tr>
+  </table>
+</div>
+
+<h3>Paper 2: Adaptive CPU Priority Scheduling Based on Proximal Policy Optimization</h3>
+<div class="box">
+  <p><span class="label">Published:</span> 2026</p>
+  <p><span class="label">Conference:</span> ICICT 2025, Springer Nature</p>
+  <p><span class="label">Authors:</span> Li, F., Li, X., Wang, S., Jin, J., Wang, H.</p>
+  <p><span class="label">Overview:</span> Uses reinforcement learning (Proximal Policy Optimization) to
+  dynamically choose scheduling decisions based on historical task patterns and real-time
+  workload characteristics.</p>
+  <ul>
+    <li>ML-based dynamic priority management</li>
+    <li>Self-optimizing scheduling strategy</li>
+    <li>Predictive task allocation</li>
+    <li>Energy-efficient execution</li>
+  </ul>
+</div>
+
+<!-- ============ RESEARCH-BASED OBSERVATION ============ -->
+<h2 class="section">Research-Based Observation</h2>
+<div class="box">
+  <p>Both reviewed papers solve starvation, but each adds significant machinery to do it:</p>
+  <ul>
+    <li><strong>MQAPS</strong> needs a <em>second queue</em> and a <em>dynamic time-quantum</em> — i.e. round-robin
+      behaviour layered on top of priority scheduling, which adds extra context switches.</li>
+    <li><strong>PPO-based scheduling</strong> needs a trained reinforcement-learning model — accurate, but a
+      black box that is hard to trace on a Gantt chart or explain in a viva.</li>
+  </ul>
+  <p>For a course-level OS simulator, what is actually needed is the textbook algorithm itself —
+  <strong>Preemptive Priority Scheduling</strong> — plus exactly <strong>one</strong> well-defined rule that
+  prevents starvation, with every number traceable back to a Gantt chart.</p>
+</div>
+
+<!-- ============ PROPOSED ALGORITHM ============ -->
+<h2 class="section">Proposed Algorithm: EPS (Enhanced Priority Scheduling)</h2>
+
+<h3>Core Idea</h3>
+<p>EPS is <strong>Preemptive Priority Scheduling + Aging</strong>. Every process carries a
+<em>static priority</em> (derived from severity) and an <em>effective priority</em> used for
+scheduling. Lower number = higher priority.</p>
+
+<div class="formula">EffectivePriority = max( 1 , Priority &minus; ⌊WaitingTime / agingInterval⌋ × agingBoost )</div>
+
+<p>At every time unit, the CPU is given to the arrived-and-unfinished process with the best
+(lowest) <code>EffectivePriority</code>. Ties are broken by: smaller remaining burst time → earlier
+arrival time → lower process id. Every other waiting process accumulates one unit of waiting
+time; once it crosses an <code>agingInterval</code>, its effective priority improves by
+<code>agingBoost</code>.</p>
+
+<h3>Algorithm Steps</h3>
+<div class="box">
+  <p><span class="label">Step 1 — Input:</span> Arrival Time (AT), Burst Time (BT), Priority (from severity)</p>
+  <p><span class="label">Step 2 — Initialize</span> for every process: WaitingTime = 0,
+     EffectivePriority = Priority, Remaining = BT, StartingTime = −1</p>
+  <p><span class="label">Step 3 — Select:</span> among arrived &amp; unfinished processes, pick the one with
+     the best (EffectivePriority, Remaining, ArrivalTime, PID)</p>
+  <p><span class="label">Step 4 — Start:</span> if the selected process has StartingTime = −1, set
+     StartingTime = current time</p>
+  <p><span class="label">Step 5 — Execute</span> the selected process for one time unit
+     (Remaining −= 1); if a different process was selected than the previous unit, count one
+     Context Switch</p>
+  <p><span class="label">Step 6 — Age:</span> for every other arrived &amp; unfinished process,
+     WaitingTime += 1; if WaitingTime mod agingInterval = 0, set
+     EffectivePriority = max(1, EffectivePriority − agingBoost)</p>
+  <p><span class="label">Step 7 — Repeat</span> steps 3–6 until every process has Remaining = 0</p>
+  <p><span class="label">Step 8 — Compute metrics</span> for every process:
+     WT = ST − AT, TAT = WT + BT, CT = ST + BT, ResponseTime = WT, then average across all processes</p>
+</div>
+
+<h3>Worked Example — Starvation Rescue (Sample Dataset)</h3>
+<p>The project's seed data (<code>backend/data/tickets.json</code>) contains 8 processes: seven
+HIGH-priority (priority 2, burst 2) arriving every 2 time units, and one LOW-priority process
+(<strong>#6 — Abdul Rehman</strong>, priority 4, burst 1, arrives at t = 0). Settings:
+<code>agingInterval = 3</code>, <code>agingBoost = 1</code>, <code>starvationThreshold = 6</code>.</p>
+
+<table>
+  <tr><th>Time Waited (#6)</th><th>Effective Priority</th><th>Event</th></tr>
+  <tr><td>0 – 2</td><td>4</td><td>repeatedly overtaken by priority-2 arrivals</td></tr>
+  <tr><td>3 – 5</td><td>3</td><td>1st aging promotion</td></tr>
+  <tr><td>6</td><td>2</td><td>2nd aging promotion — now ties priority-2 processes; wins the tie
+    (smaller remaining burst) and <strong>starts running at t = 6</strong></td></tr>
+</table>
+
+<p>Without aging, #6 would only run after every priority-2 process finishes — at
+<strong>t = 14</strong> — giving it a waiting time of 14 (far past the starvation threshold of 6).
+With aging it starts at <strong>t = 6</strong>, well within the threshold. Because #6's wait drops
+from 14 → 6, the <em>average</em> waiting time across all 8 processes also drops measurably (see
+Performance Comparison below).</p>
+
+<h3>Why EPS Improves on the Reviewed Papers</h3>
+<table>
+  <tr><th>Approach</th><th>Mechanism</th><th>Drawback</th><th>EPS Alternative</th></tr>
+  <tr>
+    <td>MQAPS (Paper 1)</td>
+    <td>Secondary queue + dynamic time quantum (round-robin behaviour)</td>
+    <td>Extra context switches, extra queue-management overhead</td>
+    <td>Single priority-ordered ready queue, no quantum, no second queue</td>
+  </tr>
+  <tr>
+    <td>PPO Scheduling (Paper 2)</td>
+    <td>Reinforcement-learning model picks the next process</td>
+    <td>Opaque, needs training data, hard to trace/verify</td>
+    <td>Deterministic rule — every decision reproducible on a Gantt chart</td>
+  </tr>
+  <tr>
+    <td>Classical fixed aging (textbook)</td>
+    <td>Static interval bumps priority by a fixed amount for everyone equally</td>
+    <td>Same as EPS's rule, but EPS exposes <code>agingInterval</code> /
+       <code>agingBoost</code> / <code>starvationThreshold</code> as tunable settings and reports
+       a <strong>Starvation Count</strong> metric directly</td>
+    <td>Same rule, made explicit, configurable, and measured</td>
+  </tr>
+</table>
+
+<h3>Complexity Analysis</h3>
+<div class="box">
+  <p>Let <em>n</em> = number of processes and <em>M</em> = makespan (total time units simulated,
+  bounded by the sum of all burst times).</p>
+  <ul>
+    <li><strong>Per time unit:</strong> select best process O(n) + age all other waiting
+      processes O(n) = <strong>O(n)</strong></li>
+    <li><strong>Full simulation:</strong> O(n) × M = <strong>O(n·M)</strong> — for the 8-process
+      sample (M = 15), this is ≈120 operations</li>
+    <li><strong>Queue display ordering</strong> (sorting the waiting queue for the UI):
+      <strong>O(n log n)</strong></li>
+  </ul>
+  <p class="small">Same practical complexity class as an enhanced priority/SJF scheduler — well
+  within range for a real-time simulator.</p>
+</div>
+
+<!-- ============ PERFORMANCE COMPARISON ============ -->
+<h2 class="section">Performance Comparison — Without Aging vs. EPS (With Aging)</h2>
+<p>Both runs use the <strong>same 8-process workload</strong>, the same engine, and the same
+metric formulas (WT = ST − AT, TAT = WT + BT, CT = ST + BT). The only difference is whether the
+aging rule (Step 6) is active.</p>
+
+<div class="highlight">
+  <strong>Key Result:</strong> EPS reduces average waiting time by <strong>28.6%</strong> and
+  average turnaround time by <strong>13.8%</strong>, and reduces starvation from 1 case to
+  <strong>0</strong> — without any change in CPU utilization or throughput.
+</div>
+
+<table>
+  <tr><th>Performance Metric</th><th>Without Aging</th><th>EPS (With Aging)</th><th>Improvement</th></tr>
+  <tr><td>Average Turnaround Time</td><td>3.63</td><td>3.13</td><td class="improve">13.8% reduction</td></tr>
+  <tr><td>Average Waiting Time</td><td>1.75</td><td>1.25</td><td class="improve">28.6% reduction</td></tr>
+  <tr><td>Average Response Time</td><td>1.75</td><td>1.25</td><td class="improve">28.6% reduction</td></tr>
+  <tr><td>Context Switches</td><td>7</td><td>7</td><td>no change</td></tr>
+  <tr><td>Starvation Count (WT &gt; 6)</td><td>1 case</td><td>0 cases</td><td class="improve">100% prevention</td></tr>
+  <tr><td>CPU Utilization</td><td>100%</td><td>100%</td><td>no change</td></tr>
+  <tr><td>Throughput (processes / time unit)</td><td>0.53</td><td>0.53</td><td>no change</td></tr>
+</table>
+
+<p class="small">Aging redistributes <em>when</em> each process runs — it does not change the
+total amount of work or idle time, so CPU utilization, throughput and the total number of
+context switches stay the same. Its benefit is entirely in <strong>fairness</strong>: shifting
+waiting time away from the starved low-priority process so the average (and the worst case)
+both improve.</p>
+
+<!-- ============ PROJECT ============ -->
+<h2 class="section">Project: Support Ticket Management System</h2>
+
+<h3>Project Description</h3>
+<p>An intelligent customer-support ticket management system where each ticket is modeled as a
+<strong>process</strong>. EPS (Preemptive Priority Scheduling + Aging) decides which ticket the
+support team should handle next, based on its severity-derived priority and how long it has been
+waiting. The system demonstrates the algorithm live: creating tickets, dispatching the next
+process, and tracking per-process metrics (ST, CT, WT, TAT, Response Time) and aggregate
+performance (Avg WT, Avg TAT, CPU Utilization, Throughput, Context Switches, Starvation Count).</p>
+
+<h3>Technology Stack</h3>
+<div class="box">
+  <p><span class="label">Backend:</span> Java 17, Spring Boot 3.3.5 (REST APIs + WebSocket)</p>
+  <p><span class="label">Database:</span> JSON flat-file storage for lightweight, portable data persistence</p>
+  <p><span class="label">Frontend:</span> HTML5, CSS3, vanilla JavaScript (no frameworks)</p>
+  <p><span class="label">Real-time Components:</span> WebSocket (<code>/ws/queue</code>) for live queue/metric updates</p>
+</div>
+
+<h3>System Features</h3>
+<ul>
+  <li>Automatic process prioritization using the EPS algorithm (preemptive priority + aging)</li>
+  <li>Real-time queue display with automatic updates via WebSocket</li>
+  <li>Four-tier priority classification system (Tier 1 – Tier 4)</li>
+  <li>Aging mechanism that visibly promotes long-waiting processes to a higher tier</li>
+  <li>Support-agent assignment dashboard</li>
+  <li>Per-process detail view showing AT, BT, ST, CT, WT, TAT, Response Time and aging history</li>
+  <li>Performance analytics: With-Aging vs Without-Aging comparison, computed on the same workload</li>
+  <li>Starvation Count metric (processes whose waiting time exceeds the starvation threshold)</li>
+</ul>
+
+<h3>Priority Classification</h3>
+<table>
+  <tr><th>Priority</th><th>Tier</th><th>Severity</th><th>Response Target</th></tr>
+  <tr><td>1 (highest)</td><td>Tier 1</td><td>Critical</td><td>15 minutes</td></tr>
+  <tr><td>2</td><td>Tier 2</td><td>High</td><td>1 hour</td></tr>
+  <tr><td>3</td><td>Tier 3</td><td>Medium</td><td>4 hours</td></tr>
+  <tr><td>4 (lowest)</td><td>Tier 4</td><td>Low</td><td>1 day</td></tr>
+</table>
+<p class="small">Aging can lower a process's effective priority number over time, which visually
+promotes it to a higher tier on the Queue page (shown with an "↑ aging" tag).</p>
+
+<h3>API Endpoints</h3>
+<table>
+  <tr><th>HTTP Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>POST</td><td>/api/tickets/create</td><td>Create a new process (AT/BT optional; priority derived from severity)</td></tr>
+  <tr><td>GET</td><td>/api/tickets/waiting</td><td>Retrieve EPS-ordered queue (by effective priority)</td></tr>
+  <tr><td>GET</td><td>/api/tickets/next</td><td>Dispatch the highest-effective-priority process</td></tr>
+  <tr><td>PUT</td><td>/api/tickets/{id}/resolve</td><td>Mark a process as resolved</td></tr>
+  <tr><td>GET</td><td>/api/tickets</td><td>All processes with computed ST/CT/WT/TAT/RT</td></tr>
+  <tr><td>GET</td><td>/api/tickets/{id}</td><td>Single process with its full EPS schedule</td></tr>
+  <tr><td>GET</td><td>/api/metrics</td><td>Aggregate metrics: EPS vs. no-aging baseline</td></tr>
+  <tr><td>GET</td><td>/api/dashboard</td><td>Aggregated dashboard payload</td></tr>
+</table>
+<p class="small">Read endpoints compute the EPS schedule in memory on every request and do not
+write to disk.</p>
+
+<!-- ============ CONCLUSION ============ -->
+<h2 class="section">Conclusion</h2>
+<p>This project implements <strong>Enhanced Priority Scheduling (EPS)</strong> — classical
+Preemptive Priority Scheduling extended with a single, explicit aging rule — as a working
+Support Ticket Management System. Running the same 8-process workload with and without aging
+shows a <strong>28.6% reduction in average waiting time</strong>, a
+<strong>13.8% reduction in average turnaround time</strong>, and the complete elimination of the
+one starvation case present in the baseline — all while keeping every scheduling decision
+traceable on a Gantt chart and reproducible by hand.</p>
+<p>Compared to MQAPS's dual-queue/time-quantum design and PPO's reinforcement-learning approach,
+EPS achieves starvation prevention with strictly less machinery: one ready queue, one priority
+field, and one aging formula — making it well suited for both a real-time demo system and a
+classroom explanation of preemptive priority scheduling.</p>
+
+<div class="footer-bar">
+  Enhanced Priority Scheduling (EPS) — Research Report<br>
+  <span class="small2">Related work: MQAPS (Iqbal et al., 2024) and Adaptive CPU Priority Scheduling via PPO (Li et al., 2026)</span>
+</div>
+
+</body>
+</html>

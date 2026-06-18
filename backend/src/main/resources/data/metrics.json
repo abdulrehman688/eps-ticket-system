@@ -1,0 +1,17 @@
+{
+  "avgTurnaroundTime": 78.2,
+  "avgWaitingTime": 61.5,
+  "contextSwitches": 6,
+  "cpuUtilization": 91.0,
+  "totalTickets": 6,
+  "processedTickets": 2,
+  "waitingTickets": 4,
+  "queueLoadTier1": 1,
+  "queueLoadTier2": 1,
+  "queueLoadTier3": 1,
+  "queueLoadTier4": 1,
+  "mqapsTurnaround": 98.8,
+  "mqapsWaiting": 83.0,
+  "mqapsContextSwitches": 9,
+  "mqapsCpuUtilization": 84.0
+}

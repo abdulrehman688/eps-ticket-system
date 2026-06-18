@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — EPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        EPS
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="create-ticket.html">New Ticket</a>
+        <a href="queues.html">Queues</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header flex justify-between items-center">
+      <div>
+        <span class="eyebrow">Live Overview</span>
+        <h1 class="mt-sm">Dashboard</h1>
+      </div>
+      <div class="flex items-center gap-md">
+        <span class="conn-status" id="conn-status">
+          <span class="dot" style="background:var(--text-muted);"></span> Connecting…
+        </span>
+        <button class="btn btn-accent btn-sm" id="process-next-btn">Process Next Ticket</button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-4 mb-lg">
+      <div class="kpi-card glass-card reveal">
+        <div class="kpi-icon" style="background:rgba(0,229,255,0.12); color:var(--primary);">🎫</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+        <div class="kpi-label">Total Tickets</div>
+      </div>
+      <div class="kpi-card glass-card reveal">
+        <div class="kpi-icon" style="background:rgba(0,255,163,0.12); color:var(--accent);">✅</div>
+        <div class="kpi-value" id="kpi-processed">—</div>
+        <div class="kpi-label">Processed Tickets</div>
+      </div>
+      <div class="kpi-card glass-card reveal">
+        <div class="kpi-icon" style="background:rgba(123,97,255,0.12); color:var(--secondary);">⏳</div>
+        <div class="kpi-value" id="kpi-waiting">—</div>
+        <div class="kpi-label">Waiting Tickets</div>
+      </div>
+      <div class="kpi-card glass-card reveal">
+        <div class="kpi-icon" style="background:rgba(255,184,0,0.12); color:var(--warning);">🔄</div>
+        <div class="kpi-value" id="kpi-switches">—</div>
+        <div class="kpi-label">Context Switches</div>
+      </div>
+    </div>
+
+    <div class="grid grid-4 mb-lg">
+      <div class="kpi-card glass-card reveal">
+        <div class="kpi-icon" style="background:rgba(0,229,255,0.12); color:var(--primary);">📈</div>
+        <div class="kpi-value" id="kpi-turnaround">—</div>
+        <div class="kpi-label">Avg Turnaround</div>
+      </div>
+      <div class="kpi-card glass-card reveal">
+        <div class="kpi-icon" style="background:rgba(123,97,255,0.12); color:var(--secondary);">⏱</div>
+        <div class="kpi-value" id="kpi-waiting-time">—</div>
+        <div class="kpi-label">Avg Waiting Time</div>
+      </div>
+      <div class="kpi-card glass-card reveal">
+        <div class="kpi-icon" style="background:rgba(0,255,163,0.12); color:var(--accent);">🖥</div>
+        <div class="kpi-value" id="kpi-cpu">—</div>
+        <div class="kpi-label">CPU Utilization</div>
+        <div class="kpi-progress"><div class="kpi-progress-fill" id="kpi-cpu-bar" style="width:0%"></div></div>
+      </div>
+      <div class="kpi-card glass-card reveal">
+        <div class="kpi-icon" style="background:rgba(255,61,113,0.12); color:var(--danger);">📦</div>
+        <div class="kpi-value" id="kpi-queue-load">—</div>
+        <div class="kpi-label">Queue Load (Total)</div>
+      </div>
+    </div>
+
+    <!-- Queue Load by Tier -->
+    <div class="glass-card mb-lg reveal">
+      <h3 class="mb-md">Queue Load by Tier</h3>
+      <div class="grid grid-4" id="tier-load-grid">
+        <div class="tier-load-item">
+          <span class="badge badge-critical">Tier 1 · Critical</span>
+          <div class="tier-load-bar"><div class="tier-load-fill fill-critical" id="load-tier1" style="width:0%"></div></div>
+          <span class="tier-load-count" id="count-tier1">0</span>
+        </div>
+        <div class="tier-load-item">
+          <span class="badge badge-high">Tier 2 · High</span>
+          <div class="tier-load-bar"><div class="tier-load-fill fill-high" id="load-tier2" style="width:0%"></div></div>
+          <span class="tier-load-count" id="count-tier2">0</span>
+        </div>
+        <div class="tier-load-item">
+          <span class="badge badge-medium">Tier 3 · Medium</span>
+          <div class="tier-load-bar"><div class="tier-load-fill fill-medium" id="load-tier3" style="width:0%"></div></div>
+          <span class="tier-load-count" id="count-tier3">0</span>
+        </div>
+        <div class="tier-load-item">
+          <span class="badge badge-low">Tier 4 · Low</span>
+          <div class="tier-load-bar"><div class="tier-load-fill fill-low" id="load-tier4" style="width:0%"></div></div>
+          <span class="tier-load-count" id="count-tier4">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mb-lg">
+      <!-- Recent Tickets -->
+      <div class="glass-card reveal">
+        <h3 class="mb-md">Recent Tickets</h3>
+        <div id="recent-tickets-list">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+
+      <!-- Top Waiting Queue -->
+      <div class="glass-card reveal">
+        <h3 class="mb-md">Top of Queue (by Priority)</h3>
+        <div id="waiting-tickets-list">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      EPS — Enhanced Priority Scheduling · Dashboard refreshes live via WebSocket
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
